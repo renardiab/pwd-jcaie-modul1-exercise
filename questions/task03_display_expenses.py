@@ -29,3 +29,11 @@ expenses = [
 ]
 
 # Write your solution below
+
+print("No  Category                  Amount")
+
+for number, expense in enumerate(expenses, start=1):
+    category = expense["category"]
+    amount = expense["amount"]
+
+    print(f"{number:<4}{category:<26}{amount}")

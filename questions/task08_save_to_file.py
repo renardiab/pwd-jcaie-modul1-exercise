@@ -28,6 +28,9 @@ After saving the data, display:
 Expenses successfully saved.
 """
 
+import os
+
+
 expenses = [
     {"category": "Food and Beverage", "amount": 50000},
     {"category": "Transportation", "amount": 20000},
@@ -35,3 +38,16 @@ expenses = [
 ]
 
 # Write your solution below
+folder = "data"
+file_path = os.path.join(folder, "expenses.txt")
+
+os.makedirs(folder, exist_ok=True)
+
+with open(file_path, "w") as file:
+    for expense in expenses:
+        category = expense["category"]
+        amount = expense["amount"]
+
+        file.write(f"{category},{amount}\n")
+
+print("Expenses successfully saved.")
